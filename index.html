@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Playology – interaktivne bojanke koje zbližavaju roditelje i decu</title>
+  <meta name="description" content="Playology stvara interaktivne bojanke “slika u slici” za uzraste 2+–10+. Podstiču finu motoriku, prostornu organizaciju i govornu komunikaciju – bez ekrana." />
+  <meta name="theme-color" content="#F26C5C" />
+
+  <meta property="og:title" content="Playology – interaktivne bojanke “slika u slici”" />
+  <meta property="og:description" content="Kroz igru zbližavamo roditelje i decu. Uzrasti 2+–10+, fokus na motoriku, prostor i govor." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/og-playology.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper: #fff7b5;
+      --paper-soft: #fffdf2;
+      --ink: #231f1b;
+      --muted: #5e544d;
+      --yellow: #f8ef58;
+      --coral: #f26c5c;
+      --peach: #ffb7a2;
+      --mint: #c6f2d2;
+      --sky: #b8dcff;
+      --shadow: 0 14px 32px rgba(35, 31, 27, 0.14);
+      --radius: 20px;
+      --max: 1120px;
+      --font-head: "Fredoka", "Baloo 2", "Nunito", sans-serif;
+      --font-body: "Nunito", "Quicksand", "Fredoka", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background:
+        radial-gradient(720px 420px at 12% -5%, rgba(248, 239, 88, 0.72), transparent 60%),
+        radial-gradient(640px 380px at 88% 8%, rgba(242, 108, 92, 0.22), transparent 60%),
+        linear-gradient(180deg, #fff4a9 0%, #fffdf2 44%, #fffdf2 100%);
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    code {
+      font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+      font-size: 0.95em;
+      padding: 2px 6px;
+      border-radius: 8px;
+      background: rgba(35, 31, 27, 0.08);
+    }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 18px; }
+
+    section { padding: 30px 0; scroll-margin-top: 96px; }
+    h1, h2, h3 { font-family: var(--font-head); line-height: 1.1; }
+    h1 { font-size: clamp(36px, 5vw, 54px); margin: 8px 0 12px; }
+    h2 { font-size: clamp(24px, 3vw, 32px); margin: 0; }
+    h3 { font-size: 18px; margin: 0; }
+    .muted { color: var(--muted); }
+    .eyebrow { text-transform: uppercase; font-size: 12px; letter-spacing: 0.16em; color: rgba(35,31,27,.65); font-weight: 700; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 253, 242, 0.78);
+      border-bottom: 1px solid rgba(35, 31, 27, 0.12);
+    }
+    .navin { display:flex; align-items:center; justify-content:space-between; gap:12px; padding: 14px 0; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight: 800; font-family: var(--font-head); }
+    .logo {
+      width: 36px; height: 36px; border-radius: 12px;
+      display:grid; place-items:center;
+      background: linear-gradient(135deg, var(--yellow), var(--coral));
+      color: var(--ink);
+      font-weight: 900;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(35,31,27,.12);
+    }
+    .menu { display:flex; align-items:center; gap:14px; flex-wrap:wrap; justify-content:flex-end; }
+    .menu a { padding: 8px 10px; border-radius: 10px; font-weight: 700; color: rgba(35,31,27,.86); }
+    .menu a:hover { background: rgba(35,31,27,.06); }
+    @media (max-width: 960px) { .menu { display:none; } }
+
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding: 12px 16px; border-radius: 14px;
+      border: 1px solid rgba(35, 31, 27, 0.16);
+      background: rgba(255,255,255,.82);
+      color: var(--ink); font-weight: 800;
+      cursor:pointer;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+      box-shadow: 0 8px 16px rgba(35,31,27,.08);
+    }
+    .btn:hover { transform: translateY(-1px); background: #fff; box-shadow: 0 12px 22px rgba(35,31,27,.12); }
+    .btn.primary { background: var(--coral); color: #fff; border-color: rgba(35,31,27,.08); box-shadow: 0 12px 24px rgba(242,108,92,.35); }
+    .btn.primary:hover { background: #e85f53; }
+    .btn.secondary { background: rgba(248,239,88,.55); }
+
+    .hero { padding: 40px 0 20px; }
+    .grid2 { display:grid; grid-template-columns: 1.05fr .95fr; gap: 24px; align-items:center; }
+    @media (max-width: 960px) { .grid2 { grid-template-columns:1fr; } }
+
+    .hero-card {
+      background: rgba(255,255,255,.88);
+      border: 1px solid rgba(35,31,27,.12);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .lead { font-size: clamp(18px, 2.2vw, 22px); font-weight: 700; margin: 0 0 10px; }
+    .sub { margin: 0 0 14px; color: rgba(35,31,27,.8); }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin: 14px 0; }
+    .chip { font-size: 12px; padding: 8px 10px; border-radius: 999px; background: rgba(248,239,88,.45); border: 1px solid rgba(35,31,27,.12); font-weight: 700; }
+    .ctaRow { display:flex; gap:10px; flex-wrap:wrap; margin-top: 10px; }
+    .note { font-size: 13px; color: rgba(94,84,77,.9); margin-top: 12px; }
+
+    .hero-media { display:flex; flex-direction:column; gap:14px; }
+    .cover {
+      position: relative;
+      min-height: 360px;
+      border-radius: 24px;
+      border: 1px solid rgba(35,31,27,.12);
+      box-shadow: var(--shadow);
+      background:
+        url("assets/cover-4plus.jpg") center/cover no-repeat,
+        linear-gradient(180deg, rgba(248,239,88,.9), rgba(255,255,255,.0)),
+        radial-gradient(400px 300px at 50% 10%, rgba(255,255,255,.9), transparent 60%),
+        var(--paper);
+      overflow: hidden;
+      display:flex;
+      align-items:flex-end;
+      padding: 18px;
+    }
+    .cover::after {
+      content:"";
+      position:absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.86) 100%);
+      pointer-events:none;
+    }
+    .cover-info {
+      position: relative;
+      z-index: 1;
+      background: rgba(255,255,255,.85);
+      border-radius: 14px;
+      padding: 10px 12px;
+      border: 1px solid rgba(35,31,27,.12);
+    }
+    .cover-title { font-family: var(--font-head); font-size: 20px; font-weight: 800; display:block; }
+    .cover-sub { font-size: 12px; color: var(--muted); }
+    .cover-badge {
+      position:absolute;
+      top: 14px; right: 14px;
+      background: rgba(255,255,255,.8);
+      border: 1px solid rgba(35,31,27,.12);
+      padding: 6px 10px; border-radius: 999px;
+      font-weight: 800; font-size: 12px;
+    }
+    .caption { font-size: 12px; color: rgba(94,84,77,.88); margin: 0; }
+    .mascot-row { display:flex; flex-wrap:wrap; gap:8px; }
+    .mascot-pill { padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; border: 1px solid rgba(35,31,27,.12); background: rgba(255,255,255,.8); }
+
+    .titleRow { display:flex; align-items:flex-end; justify-content:space-between; gap: 12px; margin-bottom: 14px; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .card {
+      background: rgba(255,255,255,.9);
+      border: 1px solid rgba(35,31,27,.12);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom: 10px; }
+    .tag { font-size: 12px; padding: 6px 8px; border-radius: 999px; border: 1px solid rgba(35,31,27,.18); font-weight: 800; background: rgba(255,255,255,.7); }
+    .mini { display:flex; flex-wrap:wrap; gap:6px; margin-top: 10px; }
+    .pill { font-size: 12px; padding: 6px 8px; border-radius: 999px; background: rgba(242,108,92,.1); border: 1px solid rgba(242,108,92,.25); font-weight: 700; }
+
+    .mascot-dot {
+      width: 34px; height: 34px; border-radius: 12px; display:grid; place-items:center; font-weight: 900;
+      color: rgba(35,31,27,.9);
+    }
+    .dot-starli { background: #ffd36a; }
+    .dot-oli { background: #ffe066; }
+    .dot-lola { background: #8fd3ff; }
+    .dot-koli { background: #ff9aa2; }
+    .dot-logi { background: #9ae6b4; }
+
+    .steps .card { position: relative; }
+    .step-num {
+      width: 34px; height: 34px; border-radius: 12px;
+      background: rgba(242,108,92,.16);
+      border: 1px solid rgba(242,108,92,.3);
+      display:grid; place-items:center; font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .benefit-icon {
+      width: 42px; height: 42px; border-radius: 14px;
+      display:grid; place-items:center; font-weight: 900;
+      background: rgba(248,239,88,.6);
+      border: 1px solid rgba(35,31,27,.12);
+      margin-bottom: 10px;
+    }
+
+    .trust { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 12px; }
+    .trust .card { background: rgba(255,255,255,.86); }
+
+    .faq {
+      border: 1px solid rgba(35,31,27,.12);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.92);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    details { border-top: 1px solid rgba(35,31,27,.08); padding: 14px 16px; }
+    details:first-child { border-top: none; }
+    summary { cursor: pointer; font-weight: 800; list-style: none; }
+    summary::-webkit-details-marker { display:none; }
+
+    .footer { padding: 22px 0 34px; color: rgba(94,84,77,.9); border-top: 1px solid rgba(35,31,27,.12); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: rgba(35,31,27,.9);
+      border: 1px solid rgba(255,255,255,.18);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      display:none;
+      z-index: 1000;
+      max-width: min(520px, 92vw);
+      text-align:center;
+      font-size: 13px;
+    }
+
+    .reveal { animation: rise .7s ease both; animation-delay: var(--delay, 0s); }
+    .float { animation: float 5s ease-in-out infinite; }
+
+    @keyframes rise { from { opacity:0; transform: translateY(16px); } to { opacity:1; transform: translateY(0); } }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .float, .btn { animation: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap navin">
+      <a class="brand" href="#top" aria-label="Početna">
+        <span class="logo" aria-hidden="true">P</span>
+        <span>Playology</span>
+      </a>
+
+      <nav class="menu" aria-label="Navigacija">
+        <a href="#o-brendu">O brendu</a>
+        <a href="#linija">Bojanke</a>
+        <a href="#kako-radi">Kako radi</a>
+        <a href="#benefiti">Benefiti</a>
+        <a href="#faq">FAQ</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+
+      <a class="btn primary" href="#naruci">Naruči</a>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" id="o-brendu">
+      <div class="grid2">
+        <div class="hero-card reveal" style="--delay:.05s">
+          <div class="eyebrow">Interaktivne bojanke • Slika u slici</div>
+          <h1>Playology</h1>
+          <p class="lead">Kroz igru zbližavamo roditelje i decu.</p>
+          <p class="sub">
+            Stvaranjem zabavnih, edukativnih i kreativnih proizvoda podstičemo interakciju i osnažujemo
+            vezu između roditelja i dece, uz razvoj veština i mnogo zabave.
+          </p>
+
+          <div class="chips" aria-label="Ključne karakteristike">
+            <span class="chip">Fina motorika</span>
+            <span class="chip">Prostorna organizacija</span>
+            <span class="chip">Govorna komunikacija</span>
+            <span class="chip">Bez ekrana</span>
+            <span class="chip">Uzrasti 2+–10+</span>
+          </div>
+
+          <div class="ctaRow">
+            <a class="btn primary" href="#naruci">Naruči</a>
+            <a class="btn" href="#linija">Pogledaj uzraste</a>
+            <button class="btn secondary" type="button" id="demoBtn">Preuzmi primer</button>
+          </div>
+
+          <p class="note">Prva u seriji: <b>Gde ko živi?</b> (4+). Interaktivna bojanka za pronalaženje, bojenje i sklapanje scene.</p>
+        </div>
+
+        <div class="hero-media">
+          <div class="cover float reveal" style="--delay:.1s" role="img" aria-label="Naslovnica bojanke Gde ko živi?">
+            <div class="cover-badge">4+</div>
+            <div class="cover-info">
+              <span class="cover-title">Gde ko živi?</span>
+              <span class="cover-sub">Interaktivna bojanka – slika u slici</span>
+            </div>
+          </div>
+          <div class="mascot-row reveal" style="--delay:.2s">
+            <span class="mascot-pill">Starli 2+</span>
+            <span class="mascot-pill">Oli 4+</span>
+            <span class="mascot-pill">Lola 6+</span>
+            <span class="mascot-pill">Koli 8+</span>
+            <span class="mascot-pill">Logi 10+</span>
+          </div>
+          <p class="caption">Ubaci naslovnicu u <code>assets/cover-4plus.jpg</code> i automatski će se prikazati.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="linija">
+      <div class="titleRow">
+        <h2>Maskote po uzrastima</h2>
+        <div class="muted">Svaka maskota prati određeni nivo razvoja.</div>
+      </div>
+
+      <div class="grid">
+        <article class="card reveal" style="--delay:.05s">
+          <div class="card-head">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="mascot-dot dot-starli">S</span>
+              <div>
+                <h3>Starli</h3>
+                <div class="muted">Početni nivo</div>
+              </div>
+            </div>
+            <span class="tag">2+</span>
+          </div>
+          <p class="muted">Prvi koraci kroz boje, oblike i velike elemente uz podršku odraslih.</p>
+          <div class="mini">
+            <span class="pill">10–15 min</span>
+            <span class="pill">veliki elementi</span>
+          </div>
+        </article>
+
+        <article class="card reveal" style="--delay:.1s">
+          <div class="card-head">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="mascot-dot dot-oli">O</span>
+              <div>
+                <h3>Oli</h3>
+                <div class="muted">Slika u slici</div>
+              </div>
+            </div>
+            <span class="tag">4+</span>
+          </div>
+          <p class="muted">Pronalazak delova, bojenje i sklapanje scene uz kratka pitanja.</p>
+          <div class="mini">
+            <span class="pill">fokus</span>
+            <span class="pill">pitanja i govor</span>
+          </div>
+        </article>
+
+        <article class="card reveal" style="--delay:.15s">
+          <div class="card-head">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="mascot-dot dot-lola">L</span>
+              <div>
+                <h3>Lola</h3>
+                <div class="muted">Više detalja</div>
+              </div>
+            </div>
+            <span class="tag">6+</span>
+          </div>
+          <p class="muted">Kompleksnije scene, više izbora i samostalniji rad.</p>
+          <div class="mini">
+            <span class="pill">samostalno</span>
+            <span class="pill">logika</span>
+          </div>
+        </article>
+
+        <article class="card reveal" style="--delay:.2s">
+          <div class="card-head">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="mascot-dot dot-koli">K</span>
+              <div>
+                <h3>Koli</h3>
+                <div class="muted">Kreativni izazov</div>
+              </div>
+            </div>
+            <span class="tag">8+</span>
+          </div>
+          <p class="muted">Kombinovanje i sopstvena rešenja uz strpljenje i preciznost.</p>
+          <div class="mini">
+            <span class="pill">preciznost</span>
+            <span class="pill">kreativnost</span>
+          </div>
+        </article>
+
+        <article class="card reveal" style="--delay:.25s">
+          <div class="card-head">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="mascot-dot dot-logi">G</span>
+              <div>
+                <h3>Logi</h3>
+                <div class="muted">Napredni nivo</div>
+              </div>
+            </div>
+            <span class="tag">10+</span>
+          </div>
+          <p class="muted">Planiranje, kompozicija i razvijanje priče kroz detalje.</p>
+          <div class="mini">
+            <span class="pill">planiranje</span>
+            <span class="pill">izražavanje</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="kako-radi">
+      <div class="titleRow">
+        <h2>Kako radi “slika u slici”</h2>
+        <div class="muted">4 koraka, jasna rutina</div>
+      </div>
+
+      <div class="grid steps">
+        <article class="card reveal" style="--delay:.05s">
+          <div class="step-num">1</div>
+          <h3>Pronađi</h3>
+          <p class="muted">Dete uočava šta nedostaje u sceni i traži odgovarajuće delove.</p>
+        </article>
+        <article class="card reveal" style="--delay:.1s">
+          <div class="step-num">2</div>
+          <h3>Oboji</h3>
+          <p class="muted">Bojenje po izboru podstiče samostalnost i preciznost.</p>
+        </article>
+        <article class="card reveal" style="--delay:.15s">
+          <div class="step-num">3</div>
+          <h3>Sastavi / zalepi</h3>
+          <p class="muted">Elementi se uklapaju i scena “oživi”.</p>
+        </article>
+        <article class="card reveal" style="--delay:.2s">
+          <div class="step-num">4</div>
+          <h3>Ispričaj priču</h3>
+          <p class="muted">Kratka pitanja razvijaju govor, maštu i samopouzdanje.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="benefiti">
+      <div class="titleRow">
+        <h2>Šta dete vežba</h2>
+        <div class="muted">Kroz igru – bez pritiska</div>
+      </div>
+
+      <div class="grid">
+        <article class="card reveal" style="--delay:.05s">
+          <div class="benefit-icon">FM</div>
+          <h3>Fina motorika</h3>
+          <p class="muted">Bojenje, slaganje i lepljenje jačaju preciznost i kontrolu ruke.</p>
+        </article>
+        <article class="card reveal" style="--delay:.1s">
+          <div class="benefit-icon">PO</div>
+          <h3>Prostorna organizacija</h3>
+          <p class="muted">Dete planira gde šta ide i uči kako se elementi uklapaju.</p>
+        </article>
+        <article class="card reveal" style="--delay:.15s">
+          <div class="benefit-icon">GK</div>
+          <h3>Govorna komunikacija</h3>
+          <p class="muted">Kroz pitanja opisuje scenu, pravi priču i širi rečnik.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="odrzivo">
+      <div class="titleRow">
+        <h2>Za roditelje i ustanove</h2>
+        <div class="muted">Sigurno, lokalno, održivo</div>
+      </div>
+
+      <div class="trust">
+        <article class="card reveal" style="--delay:.05s">
+          <h3>Bez ekrana</h3>
+          <p class="muted">Aktivnost traje 10–25 minuta i prirodno drži pažnju.</p>
+        </article>
+        <article class="card reveal" style="--delay:.1s">
+          <h3>FSC papir</h3>
+          <p class="muted">Održiv materijal i odgovorna proizvodnja.</p>
+        </article>
+        <article class="card reveal" style="--delay:.15s">
+          <h3>Proizvedeno u Srbiji</h3>
+          <p class="muted">Lokalna proizvodnja i podrška domaćim kreativcima.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="naruci">
+      <div class="hero-card">
+        <div class="titleRow" style="margin-bottom: 8px;">
+          <h2>Naruči / upit za cenu</h2>
+          <div class="muted">Dodaj link ka prodavnici ili brzu porudžbinu</div>
+        </div>
+
+        <div class="grid" style="margin-top: 12px;">
+          <div class="card">
+            <div class="card-head">
+              <h3>Opcija A: Online prodaja</h3>
+              <span class="tag">Preporuka</span>
+            </div>
+            <p class="muted" style="margin-top: 0;">Ubaci link na prodavnicu ili proizvod.</p>
+            <div class="ctaRow">
+              <a class="btn primary" href="#" id="shopLink">Otvori prodavnicu</a>
+              <button class="btn" type="button" id="copyLinkBtn">Kopiraj link</button>
+            </div>
+            <p class="note" style="margin-bottom: 0;">Zameni link u JS delu (SHOP_URL).</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Opcija B: Brza porudžbina</h3>
+              <span class="tag">DM / Email</span>
+            </div>
+            <p class="muted" style="margin-top: 0;">Klikom se otvara poruka sa pripremljenim tekstom.</p>
+            <div class="ctaRow">
+              <a class="btn primary" href="mailto:prodaja@playology.rs?subject=Upit%20za%20Playology%20bojanke&body=Zdravo!%0A%0AZanima%20me%20paket%3A%20(2%2B%2F4%2B%2F6%2B%2F8%2B%2F10%2B)%0AKoli%C4%8Dina%3A%20%0AMesto%20isporuke%3A%20%0ATelefon%3A%20%0A%0AHvala!" id="mailLink">Pošalji email upit</a>
+              <a class="btn" href="#kontakt">Kontakt</a>
+            </div>
+            <p class="note" style="margin-bottom: 0;">Zameni email <code>prodaja@playology.rs</code> svojim.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="titleRow">
+        <h2>FAQ</h2>
+        <div class="muted">Najčešća pitanja roditelja</div>
+      </div>
+
+      <div class="faq">
+        <details open>
+          <summary>Da li dete mora da seče makazama?</summary>
+          <p>Ne mora. Kod mlađih uzrasta preporuka je da odrasli pomogne, a kod starijih dete može samo uz nadzor.</p>
+        </details>
+        <details>
+          <summary>Koliko traje jedna aktivnost?</summary>
+          <p>Najčešće 10–25 minuta, zavisno od uzrasta i motiva.</p>
+        </details>
+        <details>
+          <summary>Šta znači “slika u slici”?</summary>
+          <p>Dete prvo pronalazi delove koji nedostaju, boji ih i uklapa u scenu, a zatim je opisuje.</p>
+        </details>
+        <details>
+          <summary>Da li postoji probni primerak?</summary>
+          <p>Da. Postavi PDF u <code>assets/primer.pdf</code> i aktiviraj dugme “Preuzmi primer”.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="kontakt">
+      <div class="hero-card">
+        <div class="titleRow" style="margin-bottom: 8px;">
+          <h2>Kontakt</h2>
+          <div class="muted">Zameni podatke svojim kontaktima</div>
+        </div>
+
+        <div class="grid" style="margin-top: 12px;">
+          <div class="card">
+            <div class="card-head">
+              <h3>Podaci</h3>
+              <span class="tag">Brzo</span>
+            </div>
+            <p style="margin-top: 0;">
+              <b>Telefon:</b> <a href="tel:+38160000000">+381 60 000 000</a><br />
+              <b>Email:</b> <a href="mailto:prodaja@playology.rs">prodaja@playology.rs</a><br />
+              <b>Grad:</b> Šid / Novi Sad (primer)
+            </p>
+            <div class="ctaRow">
+              <a class="btn primary" href="#naruci">Naruči</a>
+              <button class="btn" type="button" id="whatsBtn">WhatsApp poruka</button>
+            </div>
+            <p class="note" style="margin-bottom: 0;">U JS delu dole zameni broj za WhatsApp.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Za vrtiće / škole</h3>
+              <span class="tag">B2B</span>
+            </div>
+            <p class="muted" style="margin-top: 0;">Nudimo probni primerak i ponudu za veće količine.</p>
+            <div class="ctaRow">
+              <a class="btn primary" href="mailto:prodaja@playology.rs?subject=Upit%20(B2B)%20-%20vrtic%20%2F%20skola&body=Zdravo!%0A%0AMolim%20ponudu%20za%20Playology%20bojanke.%0AInstitucija%3A%20%0AKoli%C4%8Dina%20%2F%20uzrast%3A%20%0ATelefon%3A%20%0A%0AHvala!">Traži ponudu</a>
+              <a class="btn" href="#linija">Uzrasti</a>
+            </div>
+            <p class="note" style="margin-bottom: 0;">Dodaj PDF katalog ako ga imate.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="wrap" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <div>© <span id="year"></span> Playology. Sva prava zadržana.</div>
+        <div class="muted">Kroz igru zbližavamo roditelje i decu.</div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const SHOP_URL = "https://tvoja-prodavnica.rs/playology";
+    const DEMO_URL = "assets/primer.pdf";
+    const WHATSAPP_PHONE = "38160000000";
+
+    const toastEl = document.getElementById("toast");
+    function toast(msg) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.style.display = "block";
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => toastEl.style.display = "none", 2600);
+    }
+
+    const yearEl = document.getElementById("year");
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    const shopLink = document.getElementById("shopLink");
+    if (shopLink) shopLink.href = SHOP_URL;
+
+    const copyLinkBtn = document.getElementById("copyLinkBtn");
+    if (copyLinkBtn) {
+      copyLinkBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(location.href);
+          toast("Link kopiran ✅");
+        } catch (e) {
+          toast("Ne mogu automatski. Ručno kopiraj iz adresne linije.");
+        }
+      });
+    }
+
+    const demoBtn = document.getElementById("demoBtn");
+    if (demoBtn) {
+      demoBtn.addEventListener("click", () => {
+        if (!DEMO_URL || DEMO_URL === "#") {
+          toast("Demo još nije povezan. Ubaci assets/primer.pdf i uključi u kodu.");
+          return;
+        }
+        window.open(DEMO_URL, "_blank");
+      });
+    }
+
+    const whatsBtn = document.getElementById("whatsBtn");
+    if (whatsBtn) {
+      whatsBtn.addEventListener("click", () => {
+        const text = encodeURIComponent("Zdravo! Zanima me Playology bojanka. Možete li mi poslati cenu i dostupnost?");
+        const url = `https://wa.me/${WHATSAPP_PHONE}?text=${text}`;
+        window.open(url, "_blank");
+      });
+    }
+  </script>
+</body>
+</html>
